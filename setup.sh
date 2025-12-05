@@ -1,4 +1,5 @@
 #!/bin/bash
+# # ros2 humble version ubuntu 22.04
 # # 安装 cmake
  sudo tar -zxvf  cmake-3.15.0-Linux-x86_64.tar.gz
  sudo mv cmake-3.15.0-Linux-x86_64/ /opt/cmake-3.15.0
@@ -7,31 +8,23 @@
 
 
 # 安装 eigen
-sudo tar -zxvf   eigen-git-mirror-3.3.4.tar.gz
-cd eigen-git-mirror && mkdir build && cd build
+sudo unzip -q  eigen-3.4.0.zip
+cd eigen-3.4.0 && mkdir build && cd build
 cmake ..
+make -j8
 sudo make install
-sudo cp -r /usr/local/include/eigen3 /usr/include
 cd ../..
 
-# # 安装 Google Protobuf
-# sudo tar -zxvf    protobuf_3.14.x.tar.gz
-# cd protobuf
-# ./autogen.sh && ./configure
-# make -j8
-# sudo make install
-# cd ..
-
-# 安装 GeographicLib
-sudo unzip -q  GeographicLib-1.50.1.zip
-cd GeographicLib-1.50.1 && mkdir build && cd build
+# 安装 geographiclib-r2.0
+sudo unzip -q  geographiclib-r2.0.zip
+cd geographiclib-r2.0 && mkdir build && cd build
 cmake ..
 make -j8
 sudo make install
 cd ../..
 
 # 安装 Sophus
-sudo tar -zxvf    Sophus_22.04.1.tar.gz
+sudo tar -zxvf  Sophus_22.04.1.tar.gz
 cd Sophus && mkdir build && cd build
 cmake ..
 make -j8
@@ -47,13 +40,13 @@ sudo make install
 cd ../..
 
 # 安装 g2o
-sudo tar -zxvf    g2o.tar.gz
-cd g2o && mkdir build && cd build
-cmake ..
-make -j8
-sudo make install
+# sudo tar -zxvf    g2o.tar.gz
+# cd g2o && mkdir build && cd build
+# cmake ..
+# make -j8
+# sudo make install
 # sudo rm -rf g2o-20201223_git.tar.gz
-cd ../..
+# cd ../..
 
 # 安装 tini
 # sudo dpkg -i  tini.deb
