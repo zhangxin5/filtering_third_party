@@ -13,7 +13,9 @@ cd eigen-3.4.0 && mkdir build && cd build
 cmake ..
 make -j8
 sudo make install
-cd ../..
+cd ..
+cp -r Eigen /usr/local/include
+cd ..
 
 # 安装 geographiclib-r2.0
 sudo unzip -q  geographiclib-r2.0.zip
@@ -34,9 +36,9 @@ cd ../..
 # 安装 ceres
 sudo tar -zxvf    ceres-solver-2.0.0.tar.gz
 cd ceres-solver && mkdir ceres-bin && cd ceres-bin
-cmake ..
-make -j8
-sudo make install
+cmake -G Ninja ..
+ninja -j4
+sudo ninja install
 cd ../..
 
 # 安装 g2o
@@ -62,4 +64,5 @@ sudo ldconfig
 # ls /usr/local/include/sophus
 # ls /usr/local/lib/libceres*
 # ls /usr/local/lib/libg2o*
+
 
